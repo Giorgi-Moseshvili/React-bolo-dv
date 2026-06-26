@@ -1,0 +1,296 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: #10141e;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.app-container {
+  display: flex;
+  gap: 36px;
+  padding: 32px;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar {
+  background-color: #161D2F;
+  border-radius: 20px;
+  width: 96px;
+  height: calc(100vh - 64px);
+  max-height: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 0;
+  position: sticky;
+  top: 32px;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn svg path {
+  transition: fill 0.2s ease;
+}
+
+.nav-btn:hover svg path,
+.nav-btn.active svg path {
+  fill: #ffffff;
+}
+
+.avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+  object-fit: cover;
+}
+
+.search-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 0;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.search-icon {
+  flex-shrink: 0;
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 300;
+  outline: none;
+  width: 100%;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.movies-section h2 {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  margin-bottom: 32px;
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 30px;
+  width: 100%;
+}
+
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.thumbnail-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.movie-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bookmark-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background-color: rgba(16, 20, 30, 0.5);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.bookmark-btn:hover {
+  background-color: #ffffff;
+}
+
+.bookmark-btn:hover svg path {
+  stroke: #10141e;
+}
+
+.bookmark-btn.active {
+  background-color: #ffffff;
+}
+
+.bookmark-btn.active svg path {
+  fill: #10141e;
+  stroke: #10141e;
+}
+
+.movie-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-data {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.movie-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 24px;
+  color: #ffffff;
+  background-color: #10141e;
+}
+
+@media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: 72px;
+    flex-direction: row;
+    padding: 0 24px;
+    border-radius: 16px;
+    position: static;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  .movies-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px 24px;
+  }
+
+  .movies-section h2 {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-container {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .sidebar {
+    height: 56px;
+    padding: 0 16px;
+    border-radius: 0;
+    margin: -16px -16px 0 -16px;
+    width: calc(100% + 32px);
+  }
+
+  .logo-container svg {
+    transform: scale(0.8);
+  }
+
+  .nav-links {
+    gap: 24px;
+  }
+
+  .avatar-img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .search-bar-container {
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .search-input {
+    font-size: 16px;
+  }
+
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 15px;
+  }
+
+  .movies-section h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .movie-title {
+    font-size: 14px;
+  }
+
+  .meta-data {
+    font-size: 11px;
+  }
+  
+  .bookmark-btn {
+    top: 8px;
+    right: 8px;
+  }
+}
